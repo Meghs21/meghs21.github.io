@@ -11,15 +11,17 @@
   <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@600&f[]=cabinet-grotesk@400,500,700,800,900&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Fredoka:wght@700&display=swap">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="sections.css">
 </head>
 <body>
   <nav class="nav" aria-label="Main">
     <a class="logo" href="#top" aria-label="Meghna, home">meghna</a>
     <ul class="links">
-      <li><a href="#work" data-group="work">Work</a></li>
-      <li><a href="#about" data-group="about">About</a></li>
-      <li><a href="#process" data-group="process">Process</a></li>
-      <li><a href="#contact" data-group="contact">Contact</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#wins">Wins</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
     </ul>
     <a class="key key-white talk" href="mailto:meghnamandawra@gmail.com">Let's Talk ↗<span class="lg">@</span></a>
   </nav>
@@ -87,9 +89,100 @@
 
     <section class="tray-wrap" aria-label="Slips that came out of the gun">
       <p class="tray-label"><span>WHAT CAME OUT · CLICK A SLIP</span><span id="sync" class="sync"></span></p>
+      <div class="chips" aria-label="Spray one kind of slip">
+        <span>Spray only:</span>
+        <button type="button" data-group="work">Work</button>
+        <button type="button" data-group="about">About me</button>
+        <button type="button" data-group="process">Process</button>
+        <button type="button" data-group="contact">Contact</button>
+      </div>
       <div class="tray" id="tray"></div>
     </section>
   </main>
+
+  <section class="sec" id="work" aria-labelledby="work-h">
+    <header class="sec-head">
+      <p class="label"><span class="dot"></span>SELECTED WORK · 01</p>
+      <h2 id="work-h">Things that came out <em>of the gun.</em></h2>
+      <p class="sec-intro">Solo builds first, each with the numbers that back it up. New repos from my GitHub show up here on their own.</p>
+    </header>
+    <div class="projects" id="projects"></div>
+
+    <div class="fresh" id="freshWrap" hidden>
+      <h3 class="sub-h">Fresh off GitHub <span class="sync" id="sync2"></span></h3>
+      <div class="fresh-grid" id="fresh"></div>
+    </div>
+
+    <h3 class="sub-h">Team builds &amp; open source</h3>
+    <div class="team-grid" id="team"></div>
+  </section>
+
+  <section class="sec" id="experience" aria-labelledby="exp-h">
+    <header class="sec-head">
+      <p class="label"><span class="dot"></span>EXPERIENCE · 02</p>
+      <h2 id="exp-h">Where I've <em>shipped.</em></h2>
+      <p class="sec-intro">From solo-shipping a 20,000-line agentic AI WordPress plugin to a selective 2-year fellowship backed by Google.</p>
+    </header>
+    <div class="exp-list" id="exp"></div>
+  </section>
+
+  <section class="sec" id="wins" aria-labelledby="wins-h">
+    <header class="sec-head">
+      <p class="label"><span class="dot"></span>HACKATHON WINS · 03</p>
+      <h2 id="wins-h">Hackathon <em>victories.</em></h2>
+      <p class="sec-intro">Fast engineering sprints against hundreds of developers, solving real problems in healthcare access and threat detection.</p>
+    </header>
+    <div class="wins" id="winList"></div>
+  </section>
+
+  <section class="sec" id="about" aria-labelledby="about-h">
+    <header class="sec-head">
+      <p class="label"><span class="dot"></span>ABOUT · 04</p>
+      <h2 id="about-h">Curious by <em>default.</em></h2>
+    </header>
+    <div class="about-grid">
+      <div class="about-copy" id="aboutCopy"></div>
+      <ol class="timeline" id="timeline"></ol>
+    </div>
+    <h3 class="sub-h" id="process">How I work</h3>
+    <div class="steps" id="steps"></div>
+    <h3 class="sub-h">Built across the stack</h3>
+    <div class="skills" id="skills"></div>
+  </section>
+
+  <section class="sec contact" id="contact" aria-labelledby="contact-h">
+    <header class="sec-head">
+      <p class="label"><span class="dot"></span>CONTACT · 05</p>
+      <h2 id="contact-h">Have a hard <em>problem?</em></h2>
+      <p class="sec-intro">I'm open to thoughtful work, ambitious teams, and conversations about technology that matters. Open to SDE and AI/ML roles from January 2027.</p>
+    </header>
+    <div class="contact-grid">
+      <div class="contact-keys">
+        <div class="mail-row">
+          <a class="key key-black" href="mailto:meghnamandawra@gmail.com">meghnamandawra@gmail.com<span class="lg">@</span></a>
+          <button class="key key-white" id="copyMail" type="button">Copy<span class="lg">⌘C</span></button>
+        </div>
+        <div class="mail-row">
+          <a class="key key-white" href="https://www.linkedin.com/in/meghna-mandawra-b4083228b/" target="_blank" rel="noopener">LinkedIn ↗<span class="lg">in</span></a>
+          <a class="key key-white" href="https://github.com/Meghs21" target="_blank" rel="noopener">GitHub ↗<span class="lg">gh</span></a>
+          <a class="key key-white" href="resume.pdf" target="_blank" rel="noopener">Resume ↗<span class="lg">pdf</span></a>
+        </div>
+      </div>
+      <form class="form" id="form">
+        <label>Your name<input name="name" required autocomplete="name" placeholder="Jane Smith"></label>
+        <label>Email address<input name="email" type="email" required autocomplete="email" placeholder="jane@company.com"></label>
+        <label>What's on your mind?<textarea name="message" required minlength="10" rows="4" placeholder="Tell me a little about the problem…"></textarea></label>
+        <button class="key key-black" type="submit">Send message<span class="lg">⏎</span></button>
+        <p class="form-note" id="formNote" aria-live="polite">This opens your email app with the message filled in.</p>
+      </form>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>© 2026 Meghna Mandawra</span>
+    <span>Built by hand · auto-synced with GitHub</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
 
   <div class="layer" id="layer" aria-hidden="false"></div>
 

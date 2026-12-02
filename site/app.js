@@ -128,11 +128,136 @@
     [...work, ...repoSlips, ...curated.filter((s) => s.group !== "work")].forEach(add);
     (cfg.tags || []).forEach((t) => add({ id: "tag-" + t, group: "tags", big: false, word: t, kicker: "Toolbox", title: t, text: `Part of the toolbox: ${t}.` }));
 
-    const sync = $("#sync");
     if (gh) {
-      sync.innerHTML = `${gh.live ? "live from" : "synced with"} <a href="https://github.com/${esc(cfg.github)}" target="_blank" rel="noopener">GitHub</a> · ${fmtDate(gh.at)}`;
+      const html = `${gh.live ? "live from" : "synced with"} <a href="https://github.com/${esc(cfg.github)}" target="_blank" rel="noopener">GitHub</a> · ${fmtDate(gh.at)}`;
+      $("#sync").innerHTML = html;
+      $("#sync2").innerHTML = "· " + html;
     }
+    // hand out paper colours in order up front, so a slip and its card below always match
+    for (const k of kinds.values()) paint(k);
+    return cfg;
   }
+
+  /* ---------------- sections below the hero ---------------- */
+
+  const paperAt = (i) => PALETTE[i % (PALETTE.length - 1)]; // skip white for solid cards
+  const isExt = (u) => /^https?:/.test(u);
+  const linkAttrs = (u) => (isExt(u) ? ' target="_blank" rel="noopener"' : "");
+  const chipset = (items) => (items?.length ? `<ul class="chipset">${items.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : "");
+  const btns = (links) => (links?.length ? `<div class="btns">${links.map((l) => `<a href="${esc(l.url)}"${linkAttrs(l.url)}>${esc(l.label)} ↗</a>`).join("")}</div>` : "");
+  const flow = (steps, color) => `<ol class="flow" style="--paper:${color}">${steps.map((s, i) => `<li><span><b>${String(i + 1).padStart(2, "0")}</b>${esc(s)}</span></li>`).join("")}</ol>`;
+  const trophy = `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 6h20v12a10 10 0 0 1-20 0z" fill="currentColor" opacity=".9"/><path d="M14 10H6v4a8 8 0 0 0 8 8M34 10h8v4a8 8 0 0 1-8 8" fill="none" stroke="currentColor" stroke-width="3"/><path d="M21 28h6v8h-6zM14 38h20v5H14z" fill="currentColor"/></svg>`;
+
+  function renderSections(cfg) {
+    const all = [...kinds.values()];
+
+    // solo projects (hand-written slips)
+    const curated = all.filter((k) => k.group === "work" && !k.fromGitHub);
+    $("#projects").innerHTML = curated.map((k) => {
+      const links = [...(k.links || [])];
+      if (k.video) links.push({ label: "Watch demo video", url: k.video });
+      return `<article class="proj reveal${k.dark ? " dark" : ""}" style="--paper:${k.color}">
+        <div class="proj-slip"><b>${esc(k.word)}</b><i>${esc(k.sub)}</i></div>
+        ${k.image ? `<div class="proj-img"><img src="${esc(k.image)}" alt="Screenshot of ${esc(k.title)}" loading="lazy"></div>` : ""}
+        <div class="proj-body">
+          <p class="meta">${esc(k.kicker)}${k.period ? " · " + esc(k.period) : ""}</p>
+          <h3>${esc(k.title)}</h3>
+          <p class="txt">${esc(k.text)}</p>
+          ${k.impact ? `<p class="impact">${esc(k.impact)}</p>` : ""}
+          ${k.pipeline ? `<p class="flow-title">PIPELINE</p>${flow(k.pipeline, k.color)}` : ""}
+          ${chipset(k.stack)}
+          ${btns(links)}
+        </div>
+      </article>`;
+    }).join("");
+
+    // new repos straight from GitHub
+    const fresh = all.filter((k) => k.fromGitHub);
+    $("#freshWrap").hidden = !fresh.length;
+    $("#fresh").innerHTML = fresh.map((k) => `<article class="mini reveal${k.dark ? " dark" : ""}" style="--paper:${k.color}">
+        ${k.sub.startsWith("New") ? '<span class="new-badge">NEW</span>' : ""}
+        <p class="meta">${esc(k.kicker.replace(/^Project \d+ · /, ""))}</p>
+        <h4>${esc(k.word)}</h4><p>${esc(k.text)}</p>
+        <div class="links">${(k.links || []).map((l) => `<a href="${esc(l.url)}"${linkAttrs(l.url)}>${esc(l.label)} ↗</a>`).join("")}</div>
+      </article>`).join("");
+
+    // team builds & open source
+    $("#team").innerHTML = (cfg.team_projects || []).map((p, i) => {
+      const [c, dark] = paperAt(i + 3);
+      return `<article class="mini reveal${dark ? " dark" : ""}" style="--paper:${c};--tilt:${i % 2 ? 2 : -2}deg">
+        <p class="meta">${esc(p.kind)}</p><h4>${esc(p.name)}</h4><p>${esc(p.text)}</p>${chipset(p.stack)}
+        <div class="links">${(p.links || []).map((l) => `<a href="${esc(l.url)}"${linkAttrs(l.url)}>${esc(l.label)} ↗</a>`).join("")}</div>
+      </article>`;
+    }).join("");
+
+    // experience
+    $("#exp").innerHTML = (cfg.experience || []).map((e, i) => {
+      const [c, dark] = paperAt(i * 3 + 1);
+      return `<article class="exp reveal">
+        <div class="exp-side"><span class="period">${esc(e.period)}</span><span class="badge-slip${dark ? " dark" : ""}" style="--paper:${c}">${esc(e.badge)}</span></div>
+        <div><h3>${esc(e.role)}</h3><p class="org">${esc(e.org)}</p>
+          <ul class="pts">${e.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>
+          ${e.pipeline ? `<p class="flow-title">AGENTIC WORKFLOW PIPELINE</p>${flow(e.pipeline, c)}` : ""}
+          ${chipset(e.stack)}${btns(e.links)}
+        </div>
+      </article>`;
+    }).join("");
+
+    // hackathon wins
+    $("#winList").innerHTML = (cfg.wins || []).map((w, i) => {
+      const [c, dark] = paperAt(i ? 5 : 1);
+      return `<article class="win reveal${dark ? " dark" : ""}" style="--paper:${c};--tilt:${i ? 2 : -2}deg">
+        <span class="hole t"></span><span class="hole b"></span>
+        <div class="stub">${trophy}<div><div class="place">${esc(w.place)}</div><div class="when">${esc(w.when)}</div></div></div>
+        <div class="win-body"><h3>${esc(w.name)}</h3><p class="org">${esc(w.org)}</p>
+          <p>${esc(w.text)}</p><p class="deliv"><strong>What I built:</strong> ${esc(w.deliverables)}</p>${btns(w.links)}</div>
+      </article>`;
+    }).join("");
+
+    // about
+    const a = cfg.about || {};
+    $("#aboutCopy").innerHTML = (a.paragraphs || []).map((p) => `<p>${esc(p)}</p>`).join("")
+      + btns([{ label: "More on GitHub", url: `https://github.com/${cfg.github}` }, { label: "Resume (PDF)", url: cfg.resume }]);
+    $("#timeline").innerHTML = (a.timeline || []).map((t, i) => `<li class="reveal" style="--paper:${paperAt(i * 2)[0]}">
+        <span class="when">${esc(t.when)}</span><strong>${esc(t.what)}</strong>
+        <small>${esc(t.where)}${t.link ? ` · <a href="${esc(t.link)}" target="_blank" rel="noopener">post ↗</a>` : ""}</small></li>`).join("");
+
+    // process steps reuse the process slips
+    $("#steps").innerHTML = all.filter((k) => k.group === "process").map((k, i) =>
+      `<article class="step reveal${k.dark ? " dark" : ""}" style="--paper:${k.color};--tilt:${i % 2 ? 2 : -2}deg">
+        <span class="n">${esc(k.sub.toUpperCase())}</span><h4>${esc(k.word)}</h4><p>${esc(k.text)}</p></article>`).join("");
+
+    // skills as little paper tags
+    let n = 0;
+    $("#skills").innerHTML = (cfg.skills || []).map((g) => `<div class="skill-row reveal"><span>${esc(g.group)}</span><div class="tags">${
+      g.items.map((s) => { const [c, dark] = paperAt(n++); return `<span class="${dark ? "dark" : ""}" style="--paper:${c};--r:${((n * 37) % 5) - 2}deg">${esc(s)}</span>`; }).join("")
+    }</div></div>`).join("");
+
+    // reveal on scroll
+    const io = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+    }), { rootMargin: "0px 0px -8% 0px" }) : null;
+    document.querySelectorAll(".reveal").forEach((el, i) => {
+      el.style.transitionDelay = `${(i % 3) * 70}ms`;
+      io ? io.observe(el) : el.classList.add("in");
+    });
+  }
+
+  // copy email + mailto contact form
+  $("#copyMail").addEventListener("click", async (e) => {
+    const b = e.currentTarget;
+    try { await navigator.clipboard.writeText("meghnamandawra@gmail.com"); b.firstChild.textContent = "Copied!"; }
+    catch { b.firstChild.textContent = "Select it ↖"; }
+    setTimeout(() => (b.firstChild.textContent = "Copy"), 1800);
+  });
+  $("#form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const f = new FormData(e.currentTarget);
+    const subject = encodeURIComponent(`Portfolio message from ${f.get("name")}`);
+    const body = encodeURIComponent(`Name: ${f.get("name")}\nEmail: ${f.get("email")}\n\n${f.get("message")}`);
+    location.href = `mailto:meghnamandawra@gmail.com?subject=${subject}&body=${body}`;
+    $("#formNote").textContent = "Your email app should open now with the message ready to send.";
+  });
 
   /* ---------------- slips ---------------- */
 
@@ -403,7 +528,8 @@
   let rz = 0;
   addEventListener("resize", () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(layoutTray); });
 
-  buildKinds().then(() => {
+  buildKinds().then((cfg) => {
+    renderSections(cfg);
     layoutTray();
     setTimeout(() => burst(Array.from({ length: reduce ? 8 : 20 }, nextId), reduce ? 200 : BURST_MS), 700);
   }).catch((err) => console.error(err));

@@ -18,7 +18,11 @@ Two layers:
    For an instant rebuild: Actions → "Sync GitHub projects & deploy" → Run workflow.
 
 ## Editing content
-Everything you'd want to change (project write-ups, about, process steps, contact, tags) is in `site/data/portfolio.json`. Swap the resume by replacing `site/resume.pdf`.
+Everything lives in `site/data/portfolio.json`:
+- `slips`: the gun's slips. The `work` ones also become the project cards (optional `image`, `video`, `impact`, `stack`, `pipeline`, `period`).
+- `experience`, `wins`, `team_projects`, `about`, `skills`: the sections below the hero.
+
+Add an entry to any list and it appears on the page, styled to match. Swap the resume by replacing `site/resume.pdf`, and put screenshots in `site/img/`.
 
 ## Run locally
 ```
