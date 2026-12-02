@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meghna Mandawra · Portfolio</title>
+  <meta name="description" content="Meghna Mandawra, an AI builder. Pull the trigger and catch a slip.">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@600&f[]=cabinet-grotesk@400,500,700,800,900&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Fredoka:wght@700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="nav" aria-label="Main">
+    <a class="logo" href="#top" aria-label="Meghna, home">meghna</a>
+    <ul class="links">
+      <li><a href="#work" data-group="work">Work</a></li>
+      <li><a href="#about" data-group="about">About</a></li>
+      <li><a href="#process" data-group="process">Process</a></li>
+      <li><a href="#contact" data-group="contact">Contact</a></li>
+    </ul>
+    <a class="key key-white talk" href="mailto:meghnamandawra@gmail.com">Let's Talk ↗<span class="lg">@</span></a>
+  </nav>
+
+  <main class="hero" id="top">
+    <div class="intro">
+      <p class="label"><span class="dot"></span>PORTFOLIO · 2026</p>
+      <h1>Hi, I'm <em>Meghna,</em> an AI builder with a curious mind.</h1>
+      <p class="sub">My work comes out of this gun. Pull the trigger and catch a slip.</p>
+      <div class="row">
+        <button class="key key-black" id="spray" type="button" aria-label="Spray my work (hold to keep spraying, or hold Space)">Spray my work<span class="lg">⏎</span></button>
+        <button class="key key-white" id="clean" type="button">Clean up<span class="lg">↺</span></button>
+        <p class="counter" aria-live="polite"><b id="count">0</b> slips sprayed</p>
+      </div>
+    </div>
+
+    <div class="gun-stage">
+      <div class="gun-tilt">
+        <div class="gun-kick" id="gun" role="button" tabindex="0" aria-label="Paper gun. Hold to spray work slips">
+          <svg viewBox="0 0 740 440" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="gTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a5e"/><stop offset="1" stop-color="#ff3a40"/></linearGradient>
+              <linearGradient id="gSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff3b3f"/><stop offset=".55" stop-color="#e0141c"/><stop offset="1" stop-color="#a50a10"/></linearGradient>
+              <linearGradient id="gBack" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c00d14"/><stop offset="1" stop-color="#7d050a"/></linearGradient>
+              <linearGradient id="gGrip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff3036"/><stop offset=".5" stop-color="#d9121a"/><stop offset="1" stop-color="#9c080e"/></linearGradient>
+              <linearGradient id="gGripBack" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a50a10"/><stop offset="1" stop-color="#650307"/></linearGradient>
+            </defs>
+
+            <!-- nozzle -->
+            <path d="M14 152 L96 152 L96 246 L22 246 Z" fill="url(#gSide)"/>
+            <path d="M14 152 L40 128 L122 128 L96 152 Z" fill="url(#gTop)"/>
+            <line x1="20" y1="155" x2="92" y2="155" stroke="#fff" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/>
+            <rect x="24" y="184" width="62" height="20" rx="6" fill="#2b0306"/>
+            <rect x="28" y="188" width="54" height="7" rx="3" fill="#120102"/>
+            <line x1="28" y1="209" x2="82" y2="209" stroke="#fff" stroke-opacity=".28" stroke-width="2" stroke-linecap="round"/>
+            <circle id="muzzle" cx="22" cy="194" r="1" fill="none"/>
+
+            <!-- trigger guard + trigger -->
+            <path d="M346 262 L346 304 Q346 346 392 346 L498 346" fill="none" stroke="#9c080e" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M346 262 L346 304 Q346 340 392 340 L498 340" fill="none" stroke="#e0141c" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+            <path class="trigger" d="M412 262 L438 262 Q444 298 430 328 Q418 322 418 300 Z" fill="#8a060b"/>
+
+            <!-- grip -->
+            <path d="M572 262 L606 250 L662 404 L628 420 Z" fill="url(#gGripBack)"/>
+            <path d="M470 262 L574 262 L628 420 L522 420 Z" fill="url(#gGrip)"/>
+            <line x1="478" y1="272" x2="528" y2="410" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/>
+            <path d="M522 420 L628 420 L662 404" fill="none" stroke="#650307" stroke-width="2" stroke-opacity=".6"/>
+
+            <!-- body -->
+            <path d="M640 134 L676 100 L676 232 L640 266 Z" fill="url(#gBack)"/>
+            <path d="M90 134 L126 100 L676 100 L640 134 Z" fill="url(#gTop)"/>
+            <path d="M90 134 L640 134 L640 266 L96 266 Z" fill="url(#gSide)"/>
+            <line x1="98" y1="138" x2="634" y2="138" stroke="#fff" stroke-opacity=".75" stroke-width="3" stroke-linecap="round"/>
+            <line x1="150" y1="162" x2="610" y2="162" stroke="#5a0206" stroke-opacity=".22" stroke-width="2"/>
+            <line x1="150" y1="248" x2="610" y2="248" stroke="#5a0206" stroke-opacity=".22" stroke-width="2"/>
+            <g fill="#5e0307">
+              <circle cx="128" cy="154" r="5"/><circle cx="612" cy="154" r="5"/>
+              <circle cx="128" cy="250" r="5"/><circle cx="612" cy="250" r="5"/>
+            </g>
+            <text x="370" y="228" text-anchor="middle" class="gun-word">PORTFOLIO</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <section class="tray-wrap" aria-label="Slips that came out of the gun">
+      <p class="tray-label"><span>WHAT CAME OUT · CLICK A SLIP</span><span id="sync" class="sync"></span></p>
+      <div class="tray" id="tray"></div>
+    </section>
+  </main>
+
+  <div class="layer" id="layer" aria-hidden="false"></div>
+
+  <aside class="card" id="card" hidden aria-live="polite">
+    <button class="card-x" id="cardClose" type="button" aria-label="Close">×</button>
+    <p class="kicker"><span class="swatch" id="cardSwatch"></span><span id="cardKicker"></span></p>
+    <h2 id="cardTitle"></h2>
+    <p id="cardText"></p>
+    <div class="card-links" id="cardLinks"></div>
+  </aside>
+
+  <noscript><p class="nojs">Turn on JavaScript to spray the slips. Meanwhile: <a href="https://github.com/Meghs21">github.com/Meghs21</a> · <a href="resume.pdf">resume</a></p></noscript>
+  <script src="app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+{
+  "github": "Meghs21",
+  "email": "meghnamandawra@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/meghna-mandawra-b4083228b/",
+  "resume": "resume.pdf",
+
+  "_how_this_updates": "New public repos on github.com/Meghs21 show up as slips by themselves. Add a 'repo' field to a slip below to link it to a repo. Give a repo the GitHub topic 'portfolio' to push it to the front, or 'hide-from-portfolio' (or list it in hide_repos) to keep it off the page.",
+  "max_new_repos": 8,
+  "hide_repos": ["meghs21.github.io", "Meghs21"],
+
+  "slips": [
+    { "id": "agentpass", "group": "work", "repo": "errand-agent",
+      "word": "AgentPass", "sub": "Project 01",
+      "kicker": "Project 01 · Agentic AI security",
+      "title": "AgentPass: a permission layer for AI agents",
+      "text": "Every payment and MCP tool call an agent makes passes owner-set rules, an independent LLM intent check that fails closed, and owner approval. A 250-case adversarial benchmark: 0% attack success across 12 prompt-injection types, 96% of legitimate purchases auto-approved.",
+      "links": [
+        { "label": "Live demo", "url": "https://agentpass-2vly.onrender.com" },
+        { "label": "GitHub", "url": "https://github.com/Meghs21/errand-agent" }
+      ] },
+
+    { "id": "clinsight", "group": "work", "repo": "ClinSight-AI-Production",
+      "word": "ClinSight", "sub": "Project 02",
+      "kicker": "Project 02 · Clinical AI · Domain Winners, GLITCHCON 2.0",
+      "title": "ClinSight AI",
+      "text": "An agentic clinical pipeline that turns scanned prescriptions and patient records into verified, searchable context. I built the OCR and ingestion agents, the pgvector RAG layer and a Tamil voice-intake agent with Sarvam AI.",
+      "links": [
+        { "label": "GitHub", "url": "https://github.com/Meghs21/ClinSight-AI-Production" },
+        { "label": "Demo post", "url": "https://lnkd.in/p/gmbUzREf" }
+      ] },
+
+    { "id": "outfit", "group": "work", "repo": "DL_FashionCompatibility",
+      "word": "Outfit AI", "sub": "Project 03",
+      "kicker": "Project 03 · Multimodal deep learning",
+      "title": "Outfit compatibility model",
+      "text": "Frozen FashionCLIP image and text embeddings fed to an order-free Transformer over the outfit: 92.5 AUC and 60.2% fill-in-the-blank on 30K Polyvore test outfits, with a Flask app that works from photos alone.",
+      "links": [
+        { "label": "Live demo", "url": "https://ethereal-atelier.onrender.com/" },
+        { "label": "GitHub", "url": "https://github.com/Meghs21/DL_FashionCompatibility" }
+      ] },
+
+    { "id": "swarmiq", "group": "work", "repo": "SWARM_IQ_DRONE",
+      "word": "SwarmIQ", "sub": "Project 04",
+      "kicker": "Project 04 · Multi-agent autonomy",
+      "title": "SwarmIQ: a drone swarm for search and rescue",
+      "text": "A decentralised 6–48 drone autonomy engine with Hungarian task assignment, auction re-allocation and Bayesian target fusion. It kept 100% coverage after losing 30% of the fleet, with 0 collisions over 610 km of simulated flight.",
+      "links": [
+        { "label": "GitHub", "url": "https://github.com/Meghs21/SWARM_IQ_DRONE" }
+      ] },
+
+    { "id": "worthwise", "group": "work",
+      "word": "WorthWise", "sub": "Project 05",
+      "kicker": "Project 05 · Fintech · team build",
+      "title": "WorthWise",
+      "text": "A financial-literacy platform with a Monte Carlo SIP simulator (500 scenarios, inflation-adjusted), a year-by-year decision simulator with LLM scoring, and a live FOREX and NAV dashboard.",
+      "links": [
+        { "label": "Live demo", "url": "https://worthwise-web.onrender.com" },
+        { "label": "GitHub", "url": "https://github.com/hardeeparekh/Capstone-project" }
+      ] },
+
+    { "id": "neuromap", "group": "work",
+      "word": "NeuroMap", "sub": "Project 06",
+      "kicker": "Project 06 · EdTech & 3D · team build",
+      "title": "NeuroMap: AI anatomy explorer",
+      "text": "Interactive 3D anatomy in Three.js paired with Gemini-powered visual quizzes.",
+      "links": [
+        { "label": "Live demo", "url": "https://neuromap-ai-anatomy-explorer.vercel.app/" },
+        { "label": "GitHub", "url": "https://github.com/SinthanaPrabakaran/AI-Anatomy-Explorer" }
+      ] },
+
+    { "id": "me", "group": "about",
+      "word": "Meghna", "sub": "AI builder",
+      "kicker": "About",
+      "title": "Meghna Mandawra",
+      "text": "Final-year B.Tech CSE (AI & ML) at VIT Chennai, graduating 2027. I build agentic systems, then try hard to break them. Open to SDE and AI/ML roles from January 2027.",
+      "links": [ { "label": "Resume (PDF)", "url": "resume.pdf" } ] },
+
+    { "id": "miniorange", "group": "about",
+      "word": "miniOrange", "sub": "SDE Intern · 2026",
+      "kicker": "Experience · May–June 2026",
+      "title": "SDE Intern at miniOrange",
+      "text": "Built a full-stack agentic AI website generator on my own (about 20,000 lines of code; Python, FastAPI, React, PHP) that shipped as a production WordPress plugin, with LangGraph multi-agent routing and a natural-language WooCommerce layer guarded by confirmation tokens." },
+
+    { "id": "cgpa", "group": "about",
+      "word": "9.13", "sub": "CGPA · VIT Chennai",
+      "kicker": "Education",
+      "title": "9.13 / 10 CGPA",
+      "text": "B.Tech Computer Science & Engineering (AI & Machine Learning), Vellore Institute of Technology, Chennai, 2023–2027." },
+
+    { "id": "googlewe", "group": "about",
+      "word": "Top 1%", "sub": "Google WE Scholar",
+      "kicker": "TalentSprint × Google · 2024–2026",
+      "title": "Women Engineers Program scholar",
+      "text": "Selected from 30,000+ applicants for a 2-year technical fellowship with mentorship and Google's Immersion Week." },
+
+    { "id": "glitchcon", "group": "about",
+      "word": "Winner", "sub": "GLITCHCON 2.0",
+      "kicker": "Hackathons",
+      "title": "Domain Winners at GLITCHCON 2.0, plus 2nd at DATAQUEST 2.0",
+      "text": "HackerRank × MellonAI hackathon, 100+ teams, with ClinSight AI. Also 2nd place at DATAQUEST 2.0, VIT Chennai, for insider-threat detection with XGBoost, LSTM and Isolation Forest." },
+
+    { "id": "step-read", "group": "process",
+      "word": "Read", "sub": "Step 01",
+      "kicker": "Process · Step 01", "title": "Read the problem",
+      "text": "Papers, docs and the failure cases first. I want to know what has already been tried before I write any code." },
+    { "id": "step-build", "group": "process",
+      "word": "Build", "sub": "Step 02",
+      "kicker": "Process · Step 02", "title": "Build the smallest real thing",
+      "text": "Something end-to-end that works, then grow it out." },
+    { "id": "step-break", "group": "process",
+      "word": "Break it", "sub": "Step 03",
+      "kicker": "Process · Step 03", "title": "Benchmark and attack it",
+      "text": "Adversarial test sets, ablations over seeds, and real numbers, because a demo that only works on the happy path doesn't count." },
+    { "id": "step-ship", "group": "process",
+      "word": "Ship", "sub": "Step 04",
+      "kicker": "Process · Step 04", "title": "Ship it",
+      "text": "Deployed, tested, and written up so someone else can run it." },
+
+    { "id": "hello", "group": "contact",
+      "word": "Hello@", "sub": "meghnamandawra@gmail.com",
+      "kicker": "Contact", "title": "Say hello",
+      "text": "The fastest way to reach me is email.",
+      "links": [ { "label": "Email me", "url": "mailto:meghnamandawra@gmail.com" } ] },
+    { "id": "linkedin", "group": "contact",
+      "word": "LinkedIn", "sub": "Let's connect",
+      "kicker": "Contact", "title": "LinkedIn",
+      "text": "Updates, hackathon write-ups and project demos.",
+      "links": [ { "label": "Open LinkedIn", "url": "https://www.linkedin.com/in/meghna-mandawra-b4083228b/" } ] },
+    { "id": "github", "group": "contact",
+      "word": "GitHub", "sub": "@Meghs21",
+      "kicker": "Contact", "title": "GitHub",
+      "text": "Everything I build lands here first, and this page picks up new repos on its own.",
+      "links": [ { "label": "github.com/Meghs21", "url": "https://github.com/Meghs21" } ] },
+    { "id": "resume", "group": "contact",
+      "word": "Resume", "sub": "PDF · 2026",
+      "kicker": "Contact", "title": "Resume",
+      "text": "One page with everything on it.",
+      "links": [ { "label": "Download PDF", "url": "resume.pdf" } ] }
+  ],
+
+  "tags": ["Python", "PyTorch", "MCP", "RAG", "React", "FastAPI", "Node", "2027"]
+}
