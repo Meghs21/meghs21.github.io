@@ -4,10 +4,14 @@
   "linkedin": "https://www.linkedin.com/in/meghna-mandawra-b4083228b/",
   "resume": "resume.pdf",
   "_how_this_updates": "New public repos on github.com/Meghs21 show up as slips by themselves. Add a 'repo' field to a slip below to link it to a repo. Give a repo the GitHub topic 'portfolio' to push it to the front, or 'hide-from-portfolio' (or list it in hide_repos) to keep it off the page.",
-  "max_new_repos": 8,
+  "max_new_repos": 4,
   "hide_repos": [
     "meghs21.github.io",
-    "Meghs21"
+    "Meghs21",
+    "my-todo-app",
+    "FlaskWeather",
+    "S3web",
+    "Expirybuddy"
   ],
   "slips": [
     {
