@@ -67,16 +67,15 @@
     return null;
   }
 
+  const fullName = (name) => name.replace(/[-_.]+/g, " ").replace(/([a-z])([A-Z])/g, "$1 $2").trim();
+  // short enough for a 220px slip: whole words up to 12 letters, else a clean cut with "…"
   function prettyName(name) {
-    const words = name.replace(/[-_.]+/g, " ").replace(/([a-z])([A-Z])/g, "$1 $2").trim().split(/\s+/);
-    let out = "";
-    for (const w of words) {
-      const next = out ? out + " " + w : w;
-      if (next.length > 12) break;
-      out = next;
-    }
-    if (!out) out = words[0].slice(0, 11) + "…";
-    return out;
+    const full = fullName(name);
+    if (full.length <= 12) return full;
+    const words = full.split(/\s+/);
+    if (words[0].length > 12) return words[0].slice(0, 11) + "…";
+    const joined = words.map((w) => w.replace(/^./, (c) => c.toUpperCase())).join("");
+    return joined.length <= 12 ? joined : full.slice(0, 11).trim() + "…";
   }
 
   const fmtDate = (t) => new Date(t).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
@@ -90,7 +89,10 @@
     const add = (k) => { kinds.set(k.id, k); (k.big ? bigIds : tagIds).push(k.id); };
 
     const curated = cfg.slips.map((s) => ({ ...s, big: true, links: [...(s.links || [])] }));
+    // a repo already shown anywhere (a slip's "repo", or any github.com/<user>/<repo> link in the data) isn't repeated
     const linked = new Set(curated.filter((s) => s.repo).map((s) => s.repo.toLowerCase()));
+    const re = new RegExp(`github\\.com/${cfg.github}/([\\w.-]+)`, "gi");
+    for (const m of JSON.stringify(cfg).matchAll(re)) linked.add(m[1].toLowerCase());
 
     // curated slips pick up a live-demo link from their repo's homepage if they don't have one
     for (const s of curated) {
@@ -115,7 +117,7 @@
       if (r.homepage) links.unshift({ label: "Live demo", url: r.homepage });
       return {
         id: "gh-" + r.name, group: "work", big: true, fromGitHub: true,
-        word: prettyName(r.name),
+        word: prettyName(r.name), name: fullName(r.name),
         sub: `${isNew ? "New" : "Repo"} · ${r.language || "Code"}`,
         kicker: `Project ${String(n).padStart(2, "0")} · from GitHub · updated ${fmtDate(r.pushed_at)}`,
         title: r.name,
@@ -177,7 +179,7 @@
     $("#fresh").innerHTML = fresh.map((k) => `<article class="mini reveal${k.dark ? " dark" : ""}" style="--paper:${k.color}">
         ${k.sub.startsWith("New") ? '<span class="new-badge">NEW</span>' : ""}
         <p class="meta">${esc(k.kicker.replace(/^Project \d+ · /, ""))}</p>
-        <h4>${esc(k.word)}</h4><p>${esc(k.text)}</p>
+        <h4>${esc(k.name)}</h4><p>${esc(k.text)}</p>
         <div class="links">${(k.links || []).map((l) => `<a href="${esc(l.url)}"${linkAttrs(l.url)}>${esc(l.label)} ↗</a>`).join("")}</div>
       </article>`).join("");
 
