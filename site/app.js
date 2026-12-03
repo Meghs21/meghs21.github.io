@@ -245,6 +245,36 @@
     });
   }
 
+  // In-page links (#work, #wins, …). Smooth-scroll, but never get stuck: if the browser
+  // isn't animating (background tab, throttled pane, slow device), jump straight there.
+  function goTo(id, smooth = true) {
+    const t = id === "top" ? document.body : document.getElementById(id);
+    if (!t) return false;
+    (t.closest("section, main") || t).querySelectorAll(".reveal").forEach((el) => el.classList.add("in"));
+    const goal = id === "top" ? 0 : Math.max(0, t.getBoundingClientRect().top + scrollY - 20);
+    const jump = () => {
+      const root = document.documentElement;
+      root.style.scrollBehavior = "auto";
+      scrollTo(0, goal);
+      root.style.scrollBehavior = "";
+    };
+    if (!smooth || reduce) { jump(); return true; }
+    scrollTo({ top: goal, behavior: "smooth" });
+    // a normal smooth scroll is done well within 900ms; if we're not there by then, it stalled
+    setTimeout(() => { if (Math.abs(scrollY - goal) > 4) jump(); }, 900);
+    return true;
+  }
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest?.('a[href^="#"]');
+    if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey) return;
+    const id = decodeURIComponent(a.getAttribute("href").slice(1));
+    if (id && goTo(id)) {
+      e.preventDefault();
+      history.pushState(null, "", "#" + id);
+    }
+  });
+  addEventListener("popstate", () => goTo(location.hash.slice(1) || "top", false));
+
   // copy email + mailto contact form
   $("#copyMail").addEventListener("click", async (e) => {
     const b = e.currentTarget;
@@ -532,6 +562,8 @@
 
   buildKinds().then((cfg) => {
     renderSections(cfg);
+    // opened with a link like …/#wins: the sections only exist now, so jump there again
+    if (location.hash.length > 1) goTo(decodeURIComponent(location.hash.slice(1)), false);
     layoutTray();
     setTimeout(() => burst(Array.from({ length: reduce ? 8 : 20 }, nextId), reduce ? 200 : BURST_MS), 700);
   }).catch((err) => console.error(err));
